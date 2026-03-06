@@ -1,0 +1,166 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Palchin ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background: radial-gradient(circle,#141e30,#243b55);
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+}
+
+/* envelope */
+
+.envelope{
+position:relative;
+width:320px;
+height:200px;
+background:#ff4d6d;
+cursor:pointer;
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+top:-100px;
+left:0;
+border-left:160px solid transparent;
+border-right:160px solid transparent;
+border-bottom:100px solid #ff4d6d;
+transition:1s;
+transform-origin:bottom;
+}
+
+.open:before{
+transform:rotateX(180deg);
+}
+
+/* letter */
+
+.letter{
+position:absolute;
+background:#fffaf0;
+width:280px;
+height:180px;
+top:10px;
+left:20px;
+padding:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+transform:translateY(0);
+transition:1s;
+overflow:auto;
+}
+
+.open .letter{
+transform:translateY(-180px);
+}
+
+.title{
+font-family:'Sacramento',cursive;
+font-size:36px;
+color:#ff4d6d;
+text-align:center;
+margin-bottom:10px;
+}
+
+.text{
+font-size:16px;
+line-height:1.7;
+color:#333;
+}
+
+/* petals */
+
+.petal{
+position:absolute;
+top:-20px;
+font-size:20px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openEnvelope()" id="env">
+
+<div class="letter">
+
+<div class="title">My Palchin</div>
+
+<div class="text">
+
+Hey Palchin,
+
+I just wanted to remind you something today.
+
+You are not just someone I talk to everyday…  
+you are someone who makes my world feel lighter.
+
+Whether I call you my **darling**, my **babe**, or my **baby**,  
+the truth is simple…
+
+You are my favorite person.
+
+And I’m really lucky that you are mine ❤️
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function openEnvelope(){
+
+document.getElementById("env").classList.add("open");
+
+createPetals();
+
+}
+
+function createPetals(){
+
+for(let i=0;i<40;i++){
+
+let petal=document.createElement("div");
+
+petal.className="petal";
+
+petal.innerHTML="🌹";
+
+petal.style.left=Math.random()*100+"vw";
+
+petal.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(petal);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+```
